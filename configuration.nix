@@ -87,6 +87,7 @@
       dnsutils # dig, nslookup for DNS troubleshooting
       dust
       eza
+      fastfetch
       fd
       fzf
       gh
@@ -95,12 +96,13 @@
       glow
       helix
       inetutils
+      inputs.hytera-snmp.packages.${pkgs.stdenv.hostPlatform.system}.default
       joshuto
       jq
       just
       killall
       less
-      fastfetch
+      mosh
       nixpkgs-fmt
       nushell
       openssh
@@ -114,7 +116,6 @@
       wget
       zellij
       zip
-      inputs.hytera-snmp.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     pathsToLink = [ "/etc/profile.d" ];
