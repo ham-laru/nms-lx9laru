@@ -12,11 +12,14 @@
       # ("Maximum number of concurrent DNS queries reached (max: 150)").
       no-resolv = true;
       server = [
-        # hamnet.radio: use the authoritative AMPRNet resolvers ONLY, so
-        # queries never fall back to the public resolver below (avoids any
-        # split-horizon mismatch for internal-only hamnet names).
+        # hamnet.radio: prefer the authoritative AMPRNet resolvers, but also
+        # list the public resolver for this domain so dnsmasq has a fallback
+        # candidate when the AMPRNet resolvers are down/refusing (as seen
+        # 2026-12-09, ham-laru/ansible#176). hamnet.radio is also published
+        # on public DNS, so there's no split-horizon mismatch to worry about.
         "/hamnet.radio/44.9.16.66"
         "/hamnet.radio/44.9.16.35"
+        "/hamnet.radio/45.11.45.11"
         # General + global upstreams. The AMPRNet resolvers are recursive and
         # resolve global names too; 45.11.45.11 (DNS.SB, public) is kept as a
         # redundant fallback for global resolution.
